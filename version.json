@@ -1,9 +1,9 @@
 {
- "web": 13,
+ "web": 14,
  "apk": 79,
  "apkUrl": "",
  "minApk": 79,
  "notes": "صور قراء جديدة",
- "sha256": "6633218de5bed72f676a26d156f032778ecfe1c0e16b90681cce18c56e0aed79",
- "sig": "J7oeO3c0+tqmQButDhDtvcQuqJd0qxXotENO1928/lUgvEIo6DRZuEIDtb4iAm0hPoBE6MEYZW0ButcsgtBFQk5CSPZ3ogMKvtYbiBZItXLQYMW4NgICLm6y5K9vVyift06SjdYSZtu5Am0CzDIHmV8P5prOkVLZP2grTdTLP/9QCMSdCtnzqwDuvqgCvQkzW8B8yVxZsMGQeBOw0Ls8Cptn2hGzosWmMTt/WwLysitpy2aMB0c8IhQd14mPotzHhIhY2VLJXcc8uBU/EnOMmJJPk8ERrbipkJ6KD2Xfmu5nPXJo0Mu4Habo4wtTkfZUcoF/E+Agbg7KH4wWjPPR3w=="
+ "sha256": "5b6cf361ef73320db1baf78ad05ce71b9a8017a50b45d34c83d44b7c3e38fdad",
+ "sig": "f4tj68oT6omhpz3aavJeJxlibCTNleTKkiKmNlGgZt1vFD4fQ6E2GyWcTpVC5/E3QlDTTtESCqeK5zisL1y+RFli8vhOtZ1+AMH8DzJUYf7R0TXm2W6GdUk93eDqjylZ9hEfV85yu8VuC7xQlbwvNn0vPtMlRaq3a0ye5XhTeM/VJE/vRIoRV8Bu46JHKCf9wmjXoZU3hgvhTVyZnlYlRXlxEfFbcLDmxEM8A5olbLpaFwtGRL0H+Vk9mIVFS+pNTlpn8s0+TW/S3c9xwwE/4mUEMU3WzeLyqE2jyQX8V8LiuLhqpfxmuOJ50Ld2SIYUnaDbRnbglzo4zIbLpZQz0w=="
 }

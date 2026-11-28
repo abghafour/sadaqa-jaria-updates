@@ -1,9 +1,9 @@
 {
- "web": 8,
+ "web": 10,
  "apk": 79,
  "apkUrl": "",
  "minApk": 79,
- "notes": "صور أكثر للقرّاء وإضافة القارئ عبد الرحمن مسعد",
- "sha256": "0dc829dd09497495abfa362f18bf784153199ff492efeeaea6830795ee163570",
- "sig": "ipLKE1PPxE5YFPkaveoqhdOM14V2sRi54hPeeZgQr9k8fxRwQE7vEkja2SIFYdd9E6TgoMPPYV2i/jVH5IdUTFWLH8krFJ50I5lLhZL4V/VjADNwtA3nijyNbm9X8J4CMhCalC5pLELQ4QgvHB+SngWgzTJBR9psJLThFzdqmBHfbT+Vx+sazjALzqbgsr4GCfujcXuE9QG+fSlrsZJGXga6jC6Z0ywTVBgUB8r6v4BMrmonVk9V6RbxAxVNu8sIiJoN9xpw4LjDWHw//4ztXmzcIfsptZja7xOQZHSHZzA67m4PxSzwtJpgUTABYIYQs5EfI04KFo+l+M3FJXi63A=="
+ "notes": "صور قراء جديدة",
+ "sha256": "e8a51635bdea65ff3458639931761c262eabb3e0dc343851633f1d8c475949de",
+ "sig": "l6y+4+iqxFwR8+6Fh2QGquY+crGirDFd/L55OW2ZQdvUbWP2aZvo9RnaLRpfjdRvbYqbCpaYdN55k1L8MsZ8SZJNEG2KRsU5QzbawzQb/+Qkl4cxWkSN525LOmnMwb8t19qrH7Om4xURNaab3TMDHEFD1aQcbGAPOCvp9xsXZwOhPYN2/myvbxYpNC7yoishI69Ltd1nRCO+XvuswB9PpPn2hMMuUW3jNVKyrf5DzsNQEdNk4FafycpDTd6hO+LwrhR/SeSfxeOVu7e65NKh+98Tw021AEy8s+SJoDfYKFXpIk8rsHiRcv9bpWH47eV0W6+qRsPTk/XxRHhIpbAr/w=="
 }

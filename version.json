@@ -1,9 +1,9 @@
 {
- "web": 20,
+ "web": 21,
  "apk": 79,
  "apkUrl": "",
  "minApk": 79,
- "notes": "شاشة بداية متحركة وصور قراء",
- "sha256": "25ee9e700d98c6f14fe4c56d09d1351d947bd5c8e57d3029deef4c826baae007",
- "sig": "NgArt47D6909is1v53Mc+mPX8ndE4TVPYBgI/5a3jWttDVHbMPTJrl1Z33h0iRM5OlNmqELPV73yr4jJHge/wA7M+yn9x/20YJEbJVD8TlxWwNW3VXNKoSamz3VgIi8cfcgjPN2r46HiuGUvaGbHI2OPsbP/QTnpm1breRumXljL9Wte0K97Id+sRtntoakMRKlMxQt8MmpYFDfCMg6L8bHoSQLJpYmwwQUe/B9lNRydwCnEk/e3VXIu6TGX/cV08bJgI4IHZ+YL7LzW6RxU2sC2MjO1Ox43fqpUCkZr8q4MDDoB0uZHSvreedZMU+wwU6/RM0Lu6bO+ST2jzoc2bg=="
+ "notes": "تحديث صورة القارئ",
+ "sha256": "b1ddf20fab6b7781672a6baa6ceb4f5f56884799999f037670a4c4c95daaa7c1",
+ "sig": "LEcx668mke3aEhTxOAOp5EvmFeCWdArIkLvLIVbPb4igIPEyC8sH7VKpnNUQlT0CkbiCusHPvvA7ZKI6zwgwQ6af4NadMINWTP5/V3JiL+fE1VU4gw9UV/7f19R5TpZNTRMVvFKvXNRa4WKuvsY4xpk6XBljWtw3DJya1PPyIh5O8Y+UwuxnASJuL6GQgPBEYoBlfC+OCsW9FlWtwMTPeQOc+DNB//kTtQSs5ugwnZNlZOGn0zGQNHWxve9jK5eViPrBTkEGNOfUZdlYmbo6HRGzERRrOF/A0jpnBdc6kZRoOeh4chYjP/WKxpy+rL5lcxkekmdk7fV7/Bxa8vgyRg=="
 }

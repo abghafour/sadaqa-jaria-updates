@@ -3051,17 +3051,17 @@ function showApk(){const u=store.get('updApk',null);const old=document.getElemen
  pc.insertAdjacentHTML('afterend',`<div class="v8n" id="v8up"><b>تحديث متاح</b><div style="font-weight:600;margin:3px 0">${esc(u.notes||'يوجد إصدار جديد من التطبيق')}</div><button id="v8upb" style="background:var(--ac);color:var(--bg);text-decoration:none;padding:8px 14px;border-radius:10px">تنزيل التحديث</button></div>`);
  document.getElementById('v8upb').onclick=e=>{e.stopPropagation();AndroidApp.openUrl(u.url)}}
 window.__updRes=r=>{window.__updBusy=false;store.set('updAt',Date.now());
- if(r&&r.err){const m=document.getElementById('v8us');if(m)m.textContent=r.err==='net'?'تعذر الاتصال بخادم التحديثات':'ملف التحديث غير موثوق وتم تجاهله';return}
+ if(r&&r.err){if(r.err==='net')store.set('updAt',0);const m=document.getElementById('v8us');if(m)m.textContent=r.err==='net'?'تعذر الاتصال بخادم التحديثات':'ملف التحديث غير موثوق وتم تجاهله';return}
  if(r&&r.apk){store.set('updApk',{code:r.apk,url:r.apkUrl,notes:r.notes})}else store.set('updApk',null);
  showApk();
  const m=document.getElementById('v8us');
- if(r&&r.web){toast('تم تنزيل تحديث، يعمل عند فتح التطبيق مرة تانية');if(m)m.textContent='تم تنزيل تحديث. أغلق التطبيق وافتحه ليعمل'}
+ if(r&&r.web){if(performance.now()<45000&&!window.__ui&&!document.getElementById('v8o')&&![...document.querySelectorAll('audio')].some(a=>!a.paused)){location.reload();return}toast('تم تنزيل تحديث، يعمل عند فتح التطبيق مرة تانية');if(m)m.textContent='تم تنزيل تحديث. أغلق التطبيق وافتحه ليعمل'}
  else if(m)m.textContent=(r&&r.apk)?'يوجد إصدار جديد من التطبيق':'أنت على آخر إصدار'};
-function check(force){if(!NA()||window.__updBusy)return;if(!force&&Date.now()-store.get('updAt',0)<6*36e5){showApk();return}window.__updBusy=true;const m=document.getElementById('v8us');if(m)m.textContent='جاري التحقق...';try{AndroidApp.checkUpdate()}catch(e){window.__updBusy=false}}
+function check(force){if(!NA()||window.__updBusy)return;if(!force&&Date.now()-store.get('updAt',0)<3e5){showApk();return}window.__updBusy=true;const m=document.getElementById('v8us');if(m)m.textContent='جاري التحقق...';try{AndroidApp.checkUpdate()}catch(e){window.__updBusy=false}}
 const _du=drawSet;drawSet=function(){_du();const p=$('#p-settings');if(!p||p.querySelector('#v8upc')||!NA())return;
  p.insertAdjacentHTML('beforeend',`<div class="card setr" id="v8upc"><div class="grow"><div class="rn" style="font-size:1.2rem">التحديثات</div><div class="rs">الإصدار 1.62.2 · محتوى ${ar(AndroidApp.webVer?AndroidApp.webVer():1)}</div><div class="rs" id="v8us"></div></div><button class="btn ghost" id="v8ub">تحقق الآن</button></div>`);$('#v8ub').onclick=()=>check(true)};
 const _pq=P_INIT.quran;P_INIT.quran=()=>{_pq();showApk()};
-setTimeout(()=>check(false),9000);
+addEventListener('pointerdown',()=>{window.__ui=1},{capture:true,once:true});addEventListener('online',()=>check(false));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false)});setTimeout(()=>check(false),2500);
 })()}catch(e){console.error('v8up',e)}
 addEventListener('beforeunload',()=>{});
 const first=location.hash.slice(1);go($('#p-'+first)?first:'quran',false);history.replaceState({p:cur},'','#'+cur);

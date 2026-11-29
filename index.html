@@ -338,7 +338,7 @@ html[data-theme=dark] #mtx .ay .n{color:#d9b98a;border-color:#6b5a45}
 .v8o{animation:obbg .35s ease-out both;transition:opacity .35s ease,transform .35s ease;background-image:radial-gradient(circle at 50% 18%,var(--acl),transparent 62%)}
 .v8o.x{opacity:0;transform:scale(1.04);pointer-events:none}
 .v8c{position:relative}
-.v8c>img{display:block;margin:0 auto 10px;border-radius:24px;animation:obic .8s .1s cubic-bezier(.2,.9,.3,1.1) both,obfl 3s .9s ease-in-out infinite}
+.v8c>img{display:block;margin:0 auto 10px;border-radius:24px;animation:obic .8s .1s cubic-bezier(.2,.9,.3,1.1) both}
 .v8c>img:after{content:""}
 .v8c>h1{animation:obup .6s .35s cubic-bezier(.2,.8,.3,1) both}
 .v8c>.v8p:not(.s){animation:obup .6s .5s cubic-bezier(.2,.8,.3,1) both}
@@ -348,11 +348,11 @@ html[data-theme=dark] #mtx .ay .n{color:#d9b98a;border-color:#6b5a45}
 .v8r>i{flex:none;width:38px;height:38px;border-radius:12px;background:var(--acl);color:var(--ac);display:flex;align-items:center;justify-content:center;animation:obpop .5s 1s ease-out both}
 .v8r:nth-of-type(2)>i{animation-delay:1.15s}
 .v8c>.v8p.s{animation:obup .5s 1s ease-out both}
-.v8b{animation:obup .55s 1.1s cubic-bezier(.2,.8,.3,1) both,obpl 2.4s 1.8s ease-in-out infinite;transition:transform .15s}
+.v8b{animation:obup .55s 1.1s cubic-bezier(.2,.8,.3,1) both;transition:transform .15s}
 .v8b:active{transform:scale(.97)}
 .v8b2{animation:obup .55s 1.22s cubic-bezier(.2,.8,.3,1) both}
 .v8b3{animation:obup .55s 1.34s cubic-bezier(.2,.8,.3,1) both}
-html[data-motion=off] .v8o,html[data-motion=off] .v8o *{animation:none!important;transition:none!important}
+html[data-motion=off] .v8o,.v8o.rdy,.v8o.rdy *,html[data-motion=off] .v8o *{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){.v8o,.v8o *{animation:none!important;transition:none!important}}
 @keyframes v3i{0%{opacity:0;transform:scale(.45) translateY(24px) rotate(-6deg);filter:brightness(1.6)}55%{opacity:1;transform:scale(1.08) translateY(0) rotate(1deg);filter:brightness(1.12)}100%{opacity:1;transform:none;filter:brightness(1)}}
 @keyframes v3t{0%{opacity:0;clip-path:inset(0 0 0 100%);filter:blur(6px);transform:translateY(6px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;clip-path:inset(0 0 0 0);filter:blur(0);transform:none}}
@@ -3027,11 +3027,11 @@ function onboard(){
  <p class="v8p s">تقدر تغيّر أي حاجة بعد كده من إعدادات الهاتف. لو ما سمحتش بالموقع تختار مدينتك بنفسك.</p>
  <button class="v8b" id="v8go">السماح والمتابعة</button><button class="v8b2" id="v8man">اختيار المدينة يدويًا</button><button class="v8b3" id="v8skip">تخطي الآن</button></div>`;
  document.body.appendChild(o);
- const done=()=>{store.set('onb1',true);o.classList.add('x');setTimeout(()=>o.remove(),380)};
+ setTimeout(()=>o.classList.add('rdy'),2800);const done=()=>{store.set('onb1',true);o.classList.add('x');setTimeout(()=>o.remove(),380)};
  $('#v8skip').onclick=()=>{done();updateUI();refreshTimes()};
  $('#v8man').onclick=()=>{done();updateUI();picker()};
  $('#v8go').onclick=async()=>{const b=$('#v8go');b.disabled=true;b.textContent='جاري تحديد موقعك...';
-  const g=await getPos2(25000);
+  const hint=setTimeout(()=>{if(b.disabled)b.textContent='لسه بنحدد موقعك... تقدر تضغط تخطي'},6000);const g=await getPos2(12000);clearTimeout(hint);
   try{if(window.AndroidApp&&AndroidApp.requestNotif)AndroidApp.requestNotif();else if('Notification' in window&&Notification.requestPermission)Notification.requestPermission()}catch(e){}
   done();
   if(g){setLocation(g,'gps');await refreshTimes();toast('تم تحديد موقعك: '+locName().replace('موقعك الحالي · ',''))}

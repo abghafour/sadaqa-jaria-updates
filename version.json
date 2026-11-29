@@ -1,9 +1,9 @@
 {
- "web": 26,
+ "web": 27,
  "apk": 79,
  "apkUrl": "",
  "minApk": 79,
- "notes": "حالة التشغيل في قائمة السور",
- "sha256": "0580632e52c9a06526d3649c0f8b04afd830d6ed1cd7ca407f7213591b893fbc",
- "sig": "T/LEmLFJDcuCRqCFGEHlg8b/mjqrjwD7e5TwGZZHCGp9mHbIG1Cu80W8kTv/6C0fU4iSqtqmjDssM3xwCaMQFyxgKu6AyQqn61Ze+Y/H7yDgY+pYYjHgEeu3IG/PqdRyJDvvcF/vCeuAKzH0cE2sCvKaqFmEkpcqz8HnpR0bGpBhUMg1XWfLc7rPOcXVLnYRzg8eobYyO6LBZalYh3mqSY9lQ6nEZlB5LtqSTtNUGkFTv9LQ2RQB5FwMEGV0Rv5P0Z5rtAfB56mHDE0VVyd1gNgHcgCA6ParJiitRnQSJ0+HBMX9CUQ/9emvM6N/TytYmrvtiKZJ9Lb0lcTCcdUSoQ=="
+ "notes": "تحسين شاشة البداية",
+ "sha256": "1b32ec28fedbf19491b10d7358c8c3847b7823b9251901dcc28f441e1ac2da73",
+ "sig": "hM66dcR6mrN9PpK8IIMY4qbnXVNx/Rc+PC283howuqexCyHe4sGxYVvh3WPZDanP0NM4NE04MMZpnWY8YzZNYAmRm6IfBREIOW16uAf35pSMzQraPTaB4Sy9i++6qmP0Ms66akoIApPa+hXulkkI5fMF3RwrwZzGMoe8c8OjoeBWk2Aah6HMP+MMJ2mP23j7HGlGHAe+15WcbnXYu0QZ+8uufUajAzVfr4byI78r1hgcmo1LjmoW/NNhQi7JChmgILUualOpV7TU6IP5w22FdKdSNVTjLVsBo+gqYxOBpbZBvc+JL3JMPr+FrXly8MAe8hjLcgCIAWKHfxgI3LViCQ=="
 }

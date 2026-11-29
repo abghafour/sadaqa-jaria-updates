@@ -1,9 +1,9 @@
 {
- "web": 19,
+ "web": 20,
  "apk": 79,
  "apkUrl": "",
  "minApk": 79,
- "notes": "صور قراء جديدة",
- "sha256": "cbcd6892b8a4723f769d79ecec85e70995f585d4ed7c1324784d7ffffecffe9a",
- "sig": "cZwLvDM9nIGDz9xiXapCfcu8sZfLhtjpY9wwLBm58iDWDeE5yH4I+6OXBs6gci7vKZlkkI5E+fU10MySdnUT6e5Wj+wXhv6JLN3KiOcy9wCufp1Ntjy/11093mINykOaV6nHN1BM+NXh9ZrCSjxoWys1QZ2x2MoWRcJZAjchH5uTmYfb4LNm8wbCT/yU577kxqtQ0FXchYfHfI4CcAEYYAJ90uEHeSP4k+pvndtM2C2lkIOC4HE1Pi9yyJaoY42Q3LjxnX0S3GYtGC0M6rrI3QpYr4M2JToF9mie4DWUngSqb1SkvNNFjgIlYDLz0TLEgkxyyXipPh2J4WSOT4+W1w=="
+ "notes": "شاشة بداية متحركة وصور قراء",
+ "sha256": "25ee9e700d98c6f14fe4c56d09d1351d947bd5c8e57d3029deef4c826baae007",
+ "sig": "NgArt47D6909is1v53Mc+mPX8ndE4TVPYBgI/5a3jWttDVHbMPTJrl1Z33h0iRM5OlNmqELPV73yr4jJHge/wA7M+yn9x/20YJEbJVD8TlxWwNW3VXNKoSamz3VgIi8cfcgjPN2r46HiuGUvaGbHI2OPsbP/QTnpm1breRumXljL9Wte0K97Id+sRtntoakMRKlMxQt8MmpYFDfCMg6L8bHoSQLJpYmwwQUe/B9lNRydwCnEk/e3VXIu6TGX/cV08bJgI4IHZ+YL7LzW6RxU2sC2MjO1Ox43fqpUCkZr8q4MDDoB0uZHSvreedZMU+wwU6/RM0Lu6bO+ST2jzoc2bg=="
 }

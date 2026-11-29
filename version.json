@@ -1,9 +1,9 @@
 {
- "web": 25,
+ "web": 26,
  "apk": 79,
  "apkUrl": "",
  "minApk": 79,
- "notes": "شاشة بداية أجمل",
- "sha256": "ef349a384f78a70cee98bb71bca2159f37df8962450998b8ff17bc1cb4b9ff21",
- "sig": "Y1bkS1q2vdU3c7HSli0kz5rMLWX8giMfQKJiS/6JUxz7D8LIIrtmHQ9FJZjf60LK+mm/ehD3pf2qOPkys+JtUiy755ru7TbaOgWX2jr1SXgBXZhxWtlOn/o3AKfE51tuMhYtNSGfAgZFOivBJmi4g8hA1KpvGgiyNu2qMMXxc8LLYR8XFtbSVB+MyJ/ATcy3k3PFwQ0B3tzFBaDN+F9axK56PFL01jfVrfZYpJbloEkrjsWn84t525m1Sxc8mWqeCKSH/3Rf6AZUh2cAmT5ECSkLJpVJypoHds+Svb6f+wDEVqOBnhYRuH8cwQ4fojbHlPSDHPlVAv9kGDFZxgzQgA=="
+ "notes": "حالة التشغيل في قائمة السور",
+ "sha256": "0580632e52c9a06526d3649c0f8b04afd830d6ed1cd7ca407f7213591b893fbc",
+ "sig": "T/LEmLFJDcuCRqCFGEHlg8b/mjqrjwD7e5TwGZZHCGp9mHbIG1Cu80W8kTv/6C0fU4iSqtqmjDssM3xwCaMQFyxgKu6AyQqn61Ze+Y/H7yDgY+pYYjHgEeu3IG/PqdRyJDvvcF/vCeuAKzH0cE2sCvKaqFmEkpcqz8HnpR0bGpBhUMg1XWfLc7rPOcXVLnYRzg8eobYyO6LBZalYh3mqSY9lQ6nEZlB5LtqSTtNUGkFTv9LQ2RQB5FwMEGV0Rv5P0Z5rtAfB56mHDE0VVyd1gNgHcgCA6ParJiitRnQSJ0+HBMX9CUQ/9emvM6N/TytYmrvtiKZJ9Lb0lcTCcdUSoQ=="
 }

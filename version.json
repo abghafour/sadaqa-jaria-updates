@@ -1,9 +1,9 @@
 {
- "web": 27,
- "apk": 79,
+ "web": 28,
+ "apk": 101,
  "apkUrl": "",
- "minApk": 79,
- "notes": "تحسين شاشة البداية",
- "sha256": "1b32ec28fedbf19491b10d7358c8c3847b7823b9251901dcc28f441e1ac2da73",
- "sig": "hM66dcR6mrN9PpK8IIMY4qbnXVNx/Rc+PC283howuqexCyHe4sGxYVvh3WPZDanP0NM4NE04MMZpnWY8YzZNYAmRm6IfBREIOW16uAf35pSMzQraPTaB4Sy9i++6qmP0Ms66akoIApPa+hXulkkI5fMF3RwrwZzGMoe8c8OjoeBWk2Aah6HMP+MMJ2mP23j7HGlGHAe+15WcbnXYu0QZ+8uufUajAzVfr4byI78r1hgcmo1LjmoW/NNhQi7JChmgILUualOpV7TU6IP5w22FdKdSNVTjLVsBo+gqYxOBpbZBvc+JL3JMPr+FrXly8MAe8hjLcgCIAWKHfxgI3LViCQ=="
+ "minApk": 101,
+ "notes": "تحديث: إضافة الابتهالات",
+ "sha256": "32b01c8c7522ce1d1bb20d435cb7cf008d165b0097b0f3fa2e40eeef2e371a86",
+ "sig": "W5yFkeR27up96EQE2D+rjNofY8DAJo1a6+CxMuspjVpYsOzsoFxcASH4NbwMUC7vpFd+oA8nh2DwyCd2oW/B8zIRw0kLa6DyQ5Uc3DTKm5+iM1qcHxfA2KfAoYTH0NB8pVP0UPLEZyK6wFmkYbH7JxMnzlpYNXMbz5QGZoJd32cAqo4UnmgMR/qJBpgaCncPi64K6Csxbs/VaTIKbgc/DfpND9c8w/gauX7+URDOSMsDNZiSYMLoY+UJUMyzaBPZ5LrQSevhQqWHyQuawuQJC9ESCTUD61p9wtq13YI+7ivyHXy6oY++5oTyzMXKCz7Kpik9glIfqOKMAgMAB3QyBQ=="
 }

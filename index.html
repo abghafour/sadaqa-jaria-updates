@@ -731,7 +731,7 @@ try{
   
   const tt=document.createElement('button');tt.id='totop';tt.innerHTML='<i class="fas fa-chevron-up"></i>';tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(tt);
   addEventListener('scroll',()=>tt.classList.toggle('on',scrollY>420),{passive:true});
-  if(D.WEL&&store.get('wel','on')!=='off'){const w=new Audio(D.WEL);w.preload='auto';let done=false;const go=async()=>{if(done)return;done=true;try{await w.play()}catch(e){done=false}};setTimeout(go,500);['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,go,{once:true,passive:true}))}
+  if(D.WEL&&store.get('wel','on')!=='off'&&(()=>{try{if(sessionStorage.getItem('sjSkipWel')==='1'){sessionStorage.removeItem('sjSkipWel');return false}return true}catch(e){return true}})()){const w=new Audio(D.WEL);w.preload='auto';let done=false;const go=async()=>{if(done)return;done=true;try{await w.play()}catch(e){done=false}};setTimeout(go,500);['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,go,{once:true,passive:true}))}
 })();
 
 /* ---------- recent surahs ---------- */
@@ -2647,7 +2647,7 @@ const _dsW=drawSet;drawSet=function(){_dsW();const p=$('#p-settings');if(!p||p.q
 };
 
 }catch(e){}
-(()=>{const d=document.getElementById('v3sp');if(!d)return;document.body.classList.add('sp-on');setTimeout(()=>d.classList.add('o'),1800);setTimeout(()=>{d.remove();document.body.classList.remove('sp-on')},2450)})();
+(()=>{const d=document.getElementById('v3sp');if(!d)return;let _sk=false;try{_sk=sessionStorage.getItem('sjSkipSplash')==='1';if(_sk)sessionStorage.removeItem('sjSkipSplash')}catch(e){};if(_sk){d.remove();return};document.body.classList.add('sp-on');setTimeout(()=>d.classList.add('o'),1800);setTimeout(()=>{d.remove();document.body.classList.remove('sp-on')},2450)})();
 /* v1.40 design v2 */
 try{(()=>{
 const H=document.documentElement;
@@ -3011,25 +3011,54 @@ setTimeout(async()=>{
  updateUI()},2300);
 })()}catch(e){console.error('v8',e);window.__v8err=String(e.stack)}
 
-/* ===== v1.62 updater: hosted signed web layer + APK prompt ===== */
+/* ===== v1.63 updater: the web layer applies itself; the APK installs in-app ===== */
 try{(()=>{
 const NA=()=>!!(window.AndroidApp&&AndroidApp.checkUpdate);
-let UP=store.get('upd',null);
+const N2=()=>!!(window.Native2&&Native2.installApk);
+const VER=()=>{try{return (window.Native2&&Native2.appVersion)?String(Native2.appVersion()||''):''}catch(e){return ''}};
+
+/* the native side has already downloaded and hash-checked the new web layer */
+function applyWeb(){
+ try{sessionStorage.setItem('sjSkipSplash','1');sessionStorage.setItem('sjSkipWel','1')}catch(e){}
+ try{toast('تم تنزيل تحديث، جاري تشغيله')}catch(e){}
+ setTimeout(()=>{try{location.reload()}catch(e){}},900);
+}
+window.__apkProg=p=>{const b=document.getElementById('v8uppb'),t=document.getElementById('v8uppt');
+ if(b)b.style.width=Math.max(0,Math.min(100,p||0))+'%';
+ if(t)t.textContent='جاري تنزيل التحديث '+(p||0)+'%'};
+window.__apkRes=r=>{
+ const t=document.getElementById('v8uppt'),b=document.getElementById('v8upb');
+ const e=(r&&r.err)?String(r.err):'';
+ if(r&&r.ok){if(t)t.textContent='جارٍ فتح المثبّت...';return}
+ if(e==='perm'){if(t)t.textContent='لازم تسمح للتطبيق بتثبيت التطبيقات';if(b){b.textContent='فتح الإعدادات';
+   b.onclick=x=>{x.stopPropagation();try{Native2.openInstallSettings()}catch(_){}};}return}
+ if(e==='none'){if(t)t.textContent='أنت على آخر إصدار';return}
+ if(e==='net'||e==='io'||e==='big'){if(t)t.textContent='تعذر تنزيل التحديث، جرّب تاني';return}
+ if(t)t.textContent='ملف التحديث غير موثوق وتم تجاهله'};
+
 function showApk(){const u=store.get('updApk',null);const old=document.getElementById('v8up');if(old)old.remove();
  if(!u||!(window.AndroidApp&&AndroidApp.apkCode)||u.code<=AndroidApp.apkCode())return;
  const pc=document.getElementById('v2pc');if(!pc)return;
- pc.insertAdjacentHTML('afterend',`<div class="v8n" id="v8up"><b>تحديث متاح</b><div style="font-weight:600;margin:3px 0">${esc(u.notes||'يوجد إصدار جديد من التطبيق')}</div><button id="v8upb" style="background:var(--ac);color:var(--bg);text-decoration:none;padding:8px 14px;border-radius:10px">تنزيل التحديث</button></div>`);
- document.getElementById('v8upb').onclick=e=>{e.stopPropagation();AndroidApp.openUrl(u.url)}}
+ pc.insertAdjacentHTML('afterend',`<div class="v8n" id="v8up"><b>تحديث متاح</b><div style="font-weight:600;margin:3px 0">${esc(u.notes||'يوجد إصدار جديد من التطبيق')}</div>
+ <div style="height:6px;border-radius:3px;background:rgba(120,90,60,.18);overflow:hidden;margin:8px 0 4px"><i id="v8uppb" style="display:block;height:100%;width:0;background:var(--ac);transition:width .2s"></i></div>
+ <div class="rs" id="v8uppt"></div>
+ <button id="v8upb" style="background:var(--ac);color:var(--bg);text-decoration:none;padding:8px 14px;border-radius:10px;margin-top:6px">تنزيل التحديث</button></div>`);
+ document.getElementById('v8upb').onclick=e=>{e.stopPropagation();
+  if(N2()){const t=document.getElementById('v8uppt');if(t)t.textContent='جاري التحقق...';try{Native2.installApk()}catch(err){try{AndroidApp.openUrl(u.url)}catch(e2){}}}
+  else{try{AndroidApp.openUrl(u.url)}catch(e2){}}}};
+
 window.__updRes=r=>{window.__updBusy=false;store.set('updAt',Date.now());
  if(r&&r.err){const m=document.getElementById('v8us');if(m)m.textContent=r.err==='net'?'تعذر الاتصال بخادم التحديثات':'ملف التحديث غير موثوق وتم تجاهله';return}
  if(r&&r.apk){store.set('updApk',{code:r.apk,url:r.apkUrl,notes:r.notes})}else store.set('updApk',null);
  showApk();
  const m=document.getElementById('v8us');
- if(r&&r.web){toast('تم تنزيل تحديث، يعمل عند فتح التطبيق مرة تانية');if(m)m.textContent='تم تنزيل تحديث. أغلق التطبيق وافتحه ليعمل'}
+ if(r&&r.web){if(m)m.textContent='تم تنزيل تحديث. جاري تشغيله';applyWeb()}
  else if(m)m.textContent=(r&&r.apk)?'يوجد إصدار جديد من التطبيق':'أنت على آخر إصدار'};
+
 function check(force){if(!NA()||window.__updBusy)return;if(!force&&Date.now()-store.get('updAt',0)<6*36e5){showApk();return}window.__updBusy=true;const m=document.getElementById('v8us');if(m)m.textContent='جاري التحقق...';try{AndroidApp.checkUpdate()}catch(e){window.__updBusy=false}}
 const _du=drawSet;drawSet=function(){_du();const p=$('#p-settings');if(!p||p.querySelector('#v8upc')||!NA())return;
- p.insertAdjacentHTML('beforeend',`<div class="card setr" id="v8upc"><div class="grow"><div class="rn" style="font-size:1.2rem">التحديثات</div><div class="rs">الإصدار 1.62.0 · محتوى ${ar(AndroidApp.webVer?AndroidApp.webVer():1)}</div><div class="rs" id="v8us"></div></div><button class="btn ghost" id="v8ub">تحقق الآن</button></div>`);$('#v8ub').onclick=()=>check(true)};
+ const v=VER();
+ p.insertAdjacentHTML('beforeend',`<div class="card setr" id="v8upc"><div class="grow"><div class="rn" style="font-size:1.2rem">التحديثات</div><div class="rs">${v?('الإصدار '+esc(v)+' · '):''}محتوى ${ar(AndroidApp.webVer?AndroidApp.webVer():1)}</div><div class="rs" id="v8us"></div></div><button class="btn ghost" id="v8ub">تحقق الآن</button></div>`);$('#v8ub').onclick=()=>check(true)};
 const _pq=P_INIT.quran;P_INIT.quran=()=>{_pq();showApk()};
 setTimeout(()=>check(false),9000);
 })()}catch(e){console.error('v8up',e)}

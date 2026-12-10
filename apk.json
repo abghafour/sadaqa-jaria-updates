@@ -1,8 +1,8 @@
 {
  "pkg": "com.sadaqa.jaria",
  "code": 104,
- "url": "https://github.com/abghafour/sadaqa-jaria-updates/releases/download/v1.62.6-vc104/sadaqa-jaria.apk",
+ "url": "https://abghafour.github.io/sadaqa-jaria-updates/sadaqa-jaria.apk",
  "sha256": "b82588c9e2b05807705773af86fc863c62aae0738d58bfcee32583ae6572e41d",
  "notes": "تحديث التطبيق: شاشة بداية واحدة متصلة، وتحديث الويب مابيتطبقش وهو شغال صوت",
- "sig": "mqG7kRwiAwyOeTugdVuoY2tZQMyzbRaoRIN/Ztu+9nf9Ez/AyAC+c/wt27BUUT9X+JPWnfY1yTxYyT3xxK1HxdJ49PoL5sRALb21TqSbRHoL7xEDHAwyfSnH9kLdcZBOa4YyfNh2BeAgofX6Q1M0nobAp7kE87lGjvMgIAhsLEzCcxlIqgGITaGvPpgJlyMSR2nqRdfxLhafMY96kzW8F49RBKdSWYRFvZHdelXX/IzXBKfoNdUbcitNu/kyQRa2yxi06fHqB2H3oMHCpYBRY9QGG/DyT6NhE0WD35ujR4lxO3CCFLSVn9XKQZLLrnFlbM8aBrXHdWa2iZRkHQx7Qw=="
+ "sig": "oiSybdZyTz2UgZKtQpiOtLHhD7x3Db/XS/izs/E+5xO/+sXLiQsSWimQs+SbiHGu4xiVkbLQEfy5Ld8bAMqx2m7HgyNdYMo6lKc9PIkc51veQ155hohfz/4YOPREKMvbnUaPvH3PsIZBhm/Zbd/2Vy5h05iDSi/N4PwuqEJ0lp1SrJ37DkGNBytBDoGlAvQ7Ff3WYoFLwWhPIuz8Ry3jxRyxuG+/IhFbsqnHOlyCRUx1kU3vE0fZrQ4Q4+apdcnEJ3v/WcaLHGEW6qkwxiA4PgRQ+UCpQMVvNjFvZ3BbiT+FOWKrYyKsS0zQS88ImAJDw+9itLIkguOh+3O5/Ui62Q=="
 }

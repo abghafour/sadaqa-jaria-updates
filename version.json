@@ -1,9 +1,9 @@
 {
- "web": 32,
+ "web": 33,
  "apk": 104,
  "apkUrl": "https://abghafour.github.io/sadaqa-jaria-updates/sadaqa-jaria.apk",
  "minApk": 102,
- "notes": "تحديث التطبيق: شاشة بداية واحدة متصلة، وتحديث الويب مابيتطبقش وهو شغال صوت",
- "sha256": "ea13423094031c24029ab52d1fa35475751072a1043f1c67bdf54c104f934836",
- "sig": "kfVyLzBXE7IcSc5SrvTjryojxJjgA3qYBUSWYq6TDNfHT/u/DkSUSjSnwRSCatYLZer3Ng4HGhPvCL9WVE5KjGXGUjbkA/tg2+cGAGuoOEVLaaRRL0NbFkqjFhCf8sDUVTece+0QtEHiRVH8bMxOmBIyuJXSc/K+o/nuDCeIncrAhgIZYB7hrFmc4api7ZXvO6dmKV9wH/qr63ilfk4UWS74V+7ti2aqWMWmPeCqYysoneCWJRf3xnIirgaznxTN/3PJUMLMkk6AI+MKSFpEhbFzVQtBA2lBKvSt4XdlRlUUXZKchiMBr4KzMk5SKV4K2zQPUCD7tXuZhERv0voETw=="
+ "notes": "تصحيح مواقيت الصلاة وطريقة حسابها بدون إنترنت، وزرار تحقق الآن بيقول النتيجة ويرجع طبيعي، والأرقام بقت عربية",
+ "sha256": "d1cfdd961e45d9e3a69678e0342db2a76feea0ebc9b2e058a5778cc23e401ca3",
+ "sig": "FyIsYDc5FV6N/yje9CSmxgUUyKKEkCTa1lp7Of0LfnI2EKkGI/s56XMd/VnFArhfh6oavEzCldbzlLoCAUXVZytg2KPP73fnZ9pUznSFTxitv7jmX3LJYOWkpTwKWCvgNFgwQ7JJh8LbN7qABN9xCr0gr3NxfRxd7HqVTg9YFX6GYwph/vxG7C/sEF2QevmPRCWPMqX9zwxMJ73zRWWuZWVWapVx6eWqFhecM+/yMRrs2uRFpguY4C73LCNmkAZj/DGgRbu5NdKY2Bf81zXhVyQQKa23dWz73kI3BU4seQAHo5l7UmpEiNbbwkr2AdLDWXgmPbmI0mstARQwOHMx/A=="
 }

@@ -779,7 +779,7 @@ P_INIT.quran=()=>{const el=$('#p-quran'),nz2=Object.keys(D.AZ).length+Object.key
     const c=store.get('pt',null);if(!c||!c.tm){n.textContent='حدّد مواقيت الصلاة';$('#hn-t').textContent='اضغط هنا';$('#hn-c').textContent='';return}
     const now=new Date();let nx=null;for(const k in NM){const[hh,mm]=c.tm[k].split(':').map(Number);const d=new Date(now);d.setHours(hh,mm,0,0);if(d>now){nx={k,d};break}}
     if(!nx){const[hh,mm]=c.tm.Fajr.split(':').map(Number);const d=new Date(now);d.setDate(d.getDate()+1);d.setHours(hh,mm,0,0);nx={k:'Fajr',d}}
-    const s=Math.max(0,Math.floor((nx.d-now)/1000));n.textContent=NM[nx.k];$('#hn-t').textContent=fmt12(c.tm[nx.k]);$('#hn-c').textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')};
+    const s=Math.max(0,Math.floor((nx.d-now)/1000));n.textContent=NM[nx.k];$('#hn-t').textContent=fmt12(c.tm[nx.k]);$('#hn-c').textContent=ar([Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':'))};
    tick();clearInterval(window.__hnT);window.__hnT=setInterval(tick,1000);$('#hn').onclick=()=>go('prayer')})();
   drawSur();drawLast();setTimeout(loadWI,3000)};
 function setSM(t){smode=t;$$('.stabs .pill').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const i=$('#qs');i.value='';$('#qx').style.display='none';$('#qw').style.display='none';$('#qg').style.display=t==='s'?'':'none';i.placeholder=t==='s'?'ابحث في أسماء السور...':'اكتب كلمة للبحث في القرآن الكريم...';if(t==='s')drawSur();i.focus()}
@@ -2683,7 +2683,7 @@ $$('#nav button').forEach(b=>b.onclick=()=>{
 const PNV=[['Fajr','الفجر','fa-cloud-moon'],['Dhuhr','الظهر','fa-sun'],['Asr','العصر','fa-cloud-sun'],['Maghrib','المغرب','fa-mosque'],['Isha','العشاء','fa-moon']];
 const hms=s=>[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');
 function nextP(){const tm=ptimes();if(!tm)return null;const now=Date.now();let best=null;for(let d=0;d<2&&!best;d++)for(const [k] of PNV){if(!tm[k])continue;const[h,m]=tm[k].split(':').map(Number),x=new Date();x.setDate(x.getDate()+d);x.setHours(h,m,0,0);if(x.getTime()>now){best={k,t:x.getTime()};break}}return best}
-function tickP(){const e=$('#v2pc');if(!e)return;const tm=ptimes();if(!tm){$('#v2pnn').textContent='حدّد المواقيت';$('#v2pnc').textContent='';return}const nx=nextP();if(!nx)return;$('#v2pnn').textContent='الصلاة القادمة: '+PNV.find(p=>p[0]===nx.k)[1];$('#v2pnc').textContent=hms(Math.max(0,Math.floor((nx.t-Date.now())/1000)));$$('#v2pr div').forEach(d=>d.classList.toggle('nx',d.dataset.k===nx.k))}
+function tickP(){const e=$('#v2pc');if(!e)return;const tm=ptimes();if(!tm){$('#v2pnn').textContent='حدّد المواقيت';$('#v2pnc').textContent='';return}const nx=nextP();if(!nx)return;$('#v2pnn').textContent='الصلاة القادمة: '+PNV.find(p=>p[0]===nx.k)[1];$('#v2pnc').textContent=ar(hms(Math.max(0,Math.floor((nx.t-Date.now())/1000))));$$('#v2pr div').forEach(d=>d.classList.toggle('nx',d.dataset.k===nx.k))}
 setInterval(tickP,1000);
 const QG=[['quran','fa-book-quran','القرآن الكريم',()=>{if(readerOpen)closeReader(true);const t=$('#qs');t&&t.scrollIntoView({behavior:'smooth',block:'start'})}],['radio','fa-radio','إذاعة القرآن'],['adhkar','fa-hands-praying','الأذكار'],['sebha','fa-circle-notch','المسبحة'],['prayer','fa-mosque','مواقيت الصلاة'],['qibla','fa-compass','اتجاه القبلة'],['nawawi','fa-scroll','الأحاديث النبوية'],['asma','fa-infinity','أسماء الله الحسنى'],['khatma','fa-calendar-check','ختمة القرآن'],['reciters','fa-microphone-lines','القراء'],['dsit','fa-hands-holding','الأدعية'],['hifz','fa-brain','الحفظ']];
 function buildHome(){const q=$('#qlist');if(!q||$('#v2h'))return;
@@ -2962,7 +2962,7 @@ async function refreshTimes(){
  try{const j=await J(`https://api.aladhan.com/v1/timings?latitude=${p.lat}&longitude=${p.lon}&method=5`,7000);const t=j.data.timings;tm={};PN.forEach(([k])=>tm[k]=String(t[k]).slice(0,5));srcT='aladhan.com · الهيئة المصرية'}catch(e){}
  if(!tm){try{tm=calcTimes(p.lat,p.lon);srcT='حساب تقريبي بدون إنترنت'}catch(e){return}}
  const label=src()==='def'?'الإسكندرية، مصر (افتراضي)':locName();
- PT={tm,label,src:srcT};store.set('pt',{tm,label,day:new Date().toDateString(),lat:p.lat,lon:p.lon});
+ PT={tm,label,src:srcT};store.set('pt',{tm,label,day:new Date().toDateString(),lat:p.lat,lon:p.lon,cv:PT_CV});
  try{if(cur==='prayer'&&$('#pbody'))drawPrayer()}catch(e){}
  const t=ptimes();if(t)$$('#v2pr [data-t]').forEach(e=>{if(t[e.dataset.t])e.textContent=fmt12(t[e.dataset.t])});
  try{tickP()}catch(e){}

@@ -649,16 +649,31 @@ function drawZ(){$$('#zch .pill').forEach(p=>p.classList.toggle('on',p.dataset.k
 
 /* ---------- PRAYER ---------- */
 const PN=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+try{const _c=store.get('pt',null);if(_c&&_c.cv!==3)store.del('pt')}catch(e){}
 let PT=null,ptTimer=null;
+/* يزيد الرقم ده كل مرة تتغير فيه طريقة الحساب، فالمواقيت القديمة المتخزنة تترمي */
+const PT_CV=3;
 function calcTimes(lat,lon){const now=new Date(),tz=-now.getTimezoneOffset()/60,r=Math.PI/180;
+  /* solar position at local noon (standard low-precision solar coordinates) */
   const jd=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5+2440587.5-2451545-tz/24+.5;
   const g=(357.529+.98560028*jd)%360,q=(280.459+.98564736*jd)%360,L=(q+1.915*Math.sin(g*r)+.02*Math.sin(2*g*r))%360,e=23.439-3.6e-7*jd;
-  let RA=Math.atan2(Math.cos(e*r)*Math.sin(L*r),Math.cos(L*r))/r/15;RA=((RA%24)+24)%24;const dec=Math.asin(Math.sin(e*r)*Math.sin(L*r)),eqt=q/15-RA;const ee=((eqt+12)%24)-12;
-  const noon=12+tz-lon/15-ee,T=a=>Math.acos((Math.sin(a*r)-Math.sin(lat*r)*Math.sin(dec))/(Math.cos(lat*r)*Math.cos(dec)))/r/15;
-  const asrA=-Math.atan(1/(1+Math.tan(Math.abs(lat*r-dec))))/r;
-  const h={Fajr:noon-T(-19.5),Sunrise:noon-T(-.833),Dhuhr:noon+.0,Asr:noon+T(asrA),Maghrib:noon+T(-.833),Isha:noon+T(-17.5)};
+  let RA=Math.atan2(Math.cos(e*r)*Math.sin(L*r),Math.cos(L*r))/r/15;RA=((RA%24)+24)%24;
+  const dec=Math.asin(Math.sin(e*r)*Math.sin(L*r));
+  let eqt=q/15-RA;eqt=((((eqt+12)%24)+24)%24)-12;
+  const noon=12+tz-lon/15-eqt;
+  const cosH=a=>(Math.sin(a*r)-Math.sin(lat*r)*Math.sin(dec))/(Math.cos(lat*r)*Math.cos(dec));
+  const H=a=>Math.acos(cosH(a))/r/15;
+  /* العصر: ظل المثل + ظله (مذهب الشافعي / الهيئة المصرية) — الارتفاع موجب دائمًا */
+  const asrAlt=Math.atan(1/(1+Math.tan(Math.abs(lat*r-dec))))/r;
+  const sunrise=noon-H(-.833),sunset=noon+H(-.833);
+  /* خطوط العرض العالية: لو الزاوية مش بتتحقق، نقسّم الليل بنسبة الزاوية/٦٠ (ANGLE_BASED) */
+  const nightMin=(24-(sunset-sunrise))*60;
+  const cf=cosH(-19.5),ci=cosH(-17.5);
+  const fajr=(cf>=-1&&cf<=1)?noon-H(-19.5):sunrise-(19.5/60)*nightMin/60;
+  const isha=(ci>=-1&&ci<=1)?noon+H(-17.5):sunset+(17.5/60)*nightMin/60;
+  const h={Fajr:fajr,Sunrise:sunrise,Dhuhr:noon,Asr:noon+H(asrAlt),Maghrib:sunset,Isha:isha};
   const f=x=>{const t=((x%24)+24)%24;let m=Math.round(t*60);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
-  const o={};for(const k in h)o[k]=f(h[k]+(k==='Dhuhr'?.0333:0));return o}
+  const o={};for(const k in h)o[k]=f(h[k]);return o}
 const getPos=()=>new Promise(res=>{if(!navigator.geolocation)return res(null);navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude}),()=>res(null),{timeout:5000,maximumAge:36e5})});
 async function loadPrayer(force){
   const box=$('#pbody');box.innerHTML='<div class="spin"><i class="fas fa-spinner fa-spin"></i></div>';
@@ -668,7 +683,7 @@ async function loadPrayer(force){
   let tm=null,src='';
   try{const j=await J(`https://api.aladhan.com/v1/timings?latitude=${pos.lat}&longitude=${pos.lon}&method=5`,6000);const t=j.data.timings;tm={};PN.forEach(([k])=>tm[k]=String(t[k]).slice(0,5));src='aladhan.com · الهيئة المصرية'}catch(e){}
   if(!tm){tm=calcTimes(pos.lat,pos.lon);src='حساب تقريبي بدون إنترنت (قد يختلف دقيقة أو اثنتين)'}
-  PT={tm,label,src};store.set('pt',{tm,label,day:new Date().toDateString()});drawPrayer()}
+  PT={tm,label,src};store.set('pt',{tm,label,day:new Date().toDateString(),cv:PT_CV});drawPrayer()}
 function drawPrayer(){const box=$('#pbody');if(!PT)return;const hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(new Date()),gr=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
   box.innerHTML=`<div class="card next"><div class="a">الصلاة القادمة</div><div class="b" id="pnm"></div><div class="c" id="pcd"></div></div><div class="rs" style="text-align:center;margin-bottom:12px">${hij} · ${gr}<br>${esc(PT.label)}</div>${PN.map(([k,n])=>`<div class="card pr" data-k="${k}"><span class="nm">${n}</span><span class="tm">${fmt12(PT.tm[k])}</span></div>`).join('')}<div style="text-align:center"><button class="btn ghost" id="prf"><i class="fas fa-rotate"></i>تحديث المواقيت</button></div>`;
   $('#prf').onclick=()=>loadPrayer(true);tickPrayer();clearInterval(ptTimer);ptTimer=setInterval(tickPrayer,1000)}
@@ -676,10 +691,10 @@ const fmt12=s=>{let[h,m]=s.split(':').map(Number);const a=h>=12?'م':'ص';h=h%12
 function tickPrayer(){if(!PT||cur!=='prayer'||!$('#pnm'))return;const now=new Date();let nx=null;const list=PN.filter(([k])=>k!=='Sunrise');
   for(const[k,n]of list){const[h,m]=PT.tm[k].split(':').map(Number);const d=new Date(now);d.setHours(h,m,0,0);if(d>now){nx={k,n,d};break}}
   if(!nx){const[h,m]=PT.tm.Fajr.split(':').map(Number);const d=new Date(now);d.setDate(d.getDate()+1);d.setHours(h,m,0,0);nx={k:'Fajr',n:'الفجر',d}}
-  const s=Math.max(0,Math.floor((nx.d-now)/1000));$('#pnm').textContent=nx.n;$('#pcd').textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');
+  const s=Math.max(0,Math.floor((nx.d-now)/1000));$('#pnm').textContent=nx.n;$('#pcd').textContent=ar([Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':'));
   $$('.pr').forEach(p=>p.classList.toggle('nx',p.dataset.k===nx.k));
   if(nx.d-now<1000&&store.get('adhan',false)){}}
-P_INIT.prayer=()=>{$('#p-prayer').innerHTML=`<h2 class="pt">مواقيت الصلاة</h2><div id="pbody"></div>`;const c=store.get('pt',null);if(c&&c.day===new Date().toDateString()){PT={tm:c.tm,label:c.label,src:'آخر تحديث اليوم'};drawPrayer()}loadPrayer()};
+P_INIT.prayer=()=>{$('#p-prayer').innerHTML=`<h2 class="pt">مواقيت الصلاة</h2><div id="pbody"></div>`;const c=store.get('pt',null);if(c&&c.cv===PT_CV&&c.day===new Date().toDateString()){PT={tm:c.tm,label:c.label,src:'آخر تحديث اليوم'};drawPrayer()}loadPrayer()};
 P_SHOW.prayer=()=>{if(PT)tickPrayer()};
 
 /* ---------- MORE ---------- */
@@ -3064,8 +3079,8 @@ setInterval(pendingTick,60000);
 
 window.__apkProg=p=>{const b=document.getElementById('v8uppb'),t=document.getElementById('v8uppt');
  if(b)b.style.width=Math.max(0,Math.min(100,p||0))+'%';
- if(t)t.textContent='جاري تنزيل التحديث '+(p||0)+'%';
- setS('جاري تنزيل التحديث '+(p||0)+'%')};
+ if(t)t.textContent='جاري تنزيل التحديث '+ar(p||0)+'%';
+ setS('جاري تنزيل التحديث '+ar(p||0)+'%')};
 window.__apkRes=r=>{
  const t=document.getElementById('v8uppt'),b=document.getElementById('v8upb');
  const e=(r&&r.err)?String(r.err):'';
@@ -3120,7 +3135,7 @@ window.__updRes=r=>{window.__updBusy=false;store.set('updAt',Date.now());
      applyWeb(true);
    }
  }
- else if(newer&&!drove&&!window.__sjApkDriving)setS('يوجد إصدار جديد من التطبيق')};
+ else{if(newer&&!drove&&!window.__sjApkDriving)setS('يوجد إصدار جديد من التطبيق');else if(!window.__sjApkDriving)setS('أنت على آخر إصدار')}};
 
 function check(force){if(!NA()||window.__updBusy)return;
  if(!force&&Date.now()-store.get('updAt',0)<6*36e5){showApk();return}

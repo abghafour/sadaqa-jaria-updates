@@ -1,0 +1,26 @@
+name: publish-apk
+on:
+  workflow_dispatch:
+    inputs:
+      asset_url:
+        description: 'URL of the APK file to publish'
+        required: true
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the APK
+        run: curl -fsSL "${{ inputs.asset_url }}" -o sadaqa-jaria.apk
+      - name: Check and commit it
+        run: |
+          ls -l sadaqa-jaria.apk
+          sha256sum sadaqa-jaria.apk
+          git config user.name "publish-apk"
+          git config user.email "actions@users.noreply.github.com"
+          git add sadaqa-jaria.apk
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "publish the newest APK"
+          git push

@@ -1,0 +1,27 @@
+name: apply-apk-patch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the base APK
+        run: |
+          curl -fsSL https://abghafour.github.io/sadaqa-jaria-updates/sadaqa-jaria.apk -o base.apk
+          echo "b82588c9e2b05807705773af86fc863c62aae0738d58bfcee32583ae6572e41d  base.apk" | sha256sum -c -
+      - name: Apply the patch
+        run: |
+          cat pch/p*.b64 | base64 -d > patch.bin
+          python3 bspatch.py base.apk sadaqa-jaria.apk patch.bin
+          echo "a48d4fd549379d588db5d4f152c6af5d971e68d2005cbed3acfec937fcfb75d4  sadaqa-jaria.apk" | sha256sum -c -
+      - name: Commit the APK
+        run: |
+          git config user.name "apply-apk"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -r --quiet pch
+          git add sadaqa-jaria.apk
+          git commit -m "publish APK 1.62.7 (vc105) rebuilt with web 33"
+          git push

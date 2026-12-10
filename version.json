@@ -1,9 +1,9 @@
 {
- "web": 34,
- "apk": 106,
+ "web": 35,
+ "apk": 107,
  "apkUrl": "https://abghafour.github.io/sadaqa-jaria-updates/sadaqa-jaria.apk",
  "minApk": 102,
- "notes": "تصحيح مواقيت الصلاة وطريقة حسابها بدون إنترنت، وزرار تحقق الآن بيقول النتيجة ويرجع طبيعي، والأرقام بقت عربية في العد التنازلي ونسبة التحميل",
- "sha256": "cda4645f0628e9db46b806fd63300e74b222092e73d1b1e9ad0553f081429496",
- "sig": "dUDBKscJPQ8f4KnfNgk0Q8mu2fu2bHWowcz02SgxmfQy8UxByhn7wTEbZuCQvvC3nyl4kuUzf+zJv91ALXHuSg92CsAKoh6kYtKDJAm1W6YCWWZLHEqSxfWpMJ8EHAQC+rlsPeCmmPdomtJ03ttUOwby9jQAPyyzyTjGGvm/CDHHi81U+7GMizhPQ0K7mWHSxXgVPBUFFv1sX16JkDbllNhSdtSIDESS4zrG75Hx0P02ZrAokX3jc/xg1+8mlH/vJWyb3rghmf3lFX6etXQvLXSTDe8MuHsYRMWBa/u0iMgf2ONj4QcVwEEqzxzNFkIfi3LY+EC54Ifa3EWcXyeJpA=="
+ "notes": "أيقونة للموقع، والعداد في الصفحة الرئيسية بقى بيظهر على طول بدل ما يستنى التحديث",
+ "sha256": "09ccb97538219e904448a395fb18be99be112e89c80942cad12a2b9347e9a754",
+ "sig": "WLrQYr4AsDyrDy3jDRg7A21dWo0fXAViwbSXtlz64KGxzLwwrl5KcfOqZNjuxWPhhb59qT3qt3C5WS5E1azLPlo0YZYPhXvQAd8K6AVgfekLkzXyzKelpe/A5GYILIH5p4MLS3bo+fVnyWWVJni5M9j7KNoH1KDoaMs+2BDex1a9Pzgclq3YJTLlBqPvjcFbwROOyiL6Fh/yTzGnZpTcpLzoDKbBLPMQ4ZjdKxDA4xscamj56eV7VvAzs5OcRAfTmLQZ4/4doSgLcZuNYn/Abete/WFMdY7oQKHI5IHYZ/AqkAjoqyTrUj00kUNpjNPMf4ZjHBw2Mmf4d9e6q2CZiQ=="
 }

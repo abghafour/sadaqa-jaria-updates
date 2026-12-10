@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -776,10 +777,10 @@ P_INIT.quran=()=>{const el=$('#p-quran'),nz2=Object.keys(D.AZ).length+Object.key
    let d='';try{d=new Date().toLocaleDateString('ar-EG-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){}$('#hg-d').textContent=d;
    const NM={Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
    const tick=()=>{const n=$('#hn-n');if(!n||!document.body.contains(n))return clearInterval(window.__hnT);
-    const c=store.get('pt',null);if(!c||!c.tm){n.textContent='حدّد مواقيت الصلاة';$('#hn-t').textContent='اضغط هنا';$('#hn-c').textContent='';return}
-    const now=new Date();let nx=null;for(const k in NM){const[hh,mm]=c.tm[k].split(':').map(Number);const d=new Date(now);d.setHours(hh,mm,0,0);if(d>now){nx={k,d};break}}
-    if(!nx){const[hh,mm]=c.tm.Fajr.split(':').map(Number);const d=new Date(now);d.setDate(d.getDate()+1);d.setHours(hh,mm,0,0);nx={k:'Fajr',d}}
-    const s=Math.max(0,Math.floor((nx.d-now)/1000));n.textContent=NM[nx.k];$('#hn-t').textContent=fmt12(c.tm[nx.k]);$('#hn-c').textContent=ar([Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':'))};
+    const _c=store.get('pt',null),tm=(_c&&_c.tm)?_c.tm:ptimes();if(!tm){n.textContent='حدّد مواقيت الصلاة';$('#hn-t').textContent='اضغط هنا';$('#hn-c').textContent='';return}
+    const now=new Date();let nx=null;for(const k in NM){const[hh,mm]=tm[k].split(':').map(Number);const d=new Date(now);d.setHours(hh,mm,0,0);if(d>now){nx={k,d};break}}
+    if(!nx){const[hh,mm]=tm.Fajr.split(':').map(Number);const d=new Date(now);d.setDate(d.getDate()+1);d.setHours(hh,mm,0,0);nx={k:'Fajr',d}}
+    const s=Math.max(0,Math.floor((nx.d-now)/1000));n.textContent=NM[nx.k];$('#hn-t').textContent=fmt12(tm[nx.k]);$('#hn-c').textContent=ar([Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':'))};
    tick();clearInterval(window.__hnT);window.__hnT=setInterval(tick,1000);$('#hn').onclick=()=>go('prayer')})();
   drawSur();drawLast();setTimeout(loadWI,3000)};
 function setSM(t){smode=t;$$('.stabs .pill').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const i=$('#qs');i.value='';$('#qx').style.display='none';$('#qw').style.display='none';$('#qg').style.display=t==='s'?'':'none';i.placeholder=t==='s'?'ابحث في أسماء السور...':'اكتب كلمة للبحث في القرآن الكريم...';if(t==='s')drawSur();i.focus()}

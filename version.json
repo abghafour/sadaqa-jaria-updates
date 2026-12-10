@@ -1,9 +1,9 @@
 {
- "web": 30,
+ "web": 32,
  "apk": 104,
  "apkUrl": "https://github.com/abghafour/sadaqa-jaria-updates/releases/download/v1.62.6-vc104/sadaqa-jaria.apk",
  "minApk": 102,
- "notes": "تحديث التطبيق: شاشة بداية واحدة متصلة، وتحديث الويب مابيتطبقش وهو شغال صوت",
- "sha256": "e6b10729d5594ddbb630f0b5eb0fafb9a2da38e94df52e8392b52c6f7bfb6e59",
- "sig": "CqK+a5uK+Ux1Dsj80FBtbsTSgp7nGXRiWZo9B43SSLZZpV99tA8TsT1aVLK2VQ5e2+c9nHsl1ArC//WKgDR5h/FaqPlxIRjVlEAEM46Fcgum2UvtGvWzLtghhVIMJekmRNFUpyUQ4JmyaZTvt5uWz5/ITKH8LZ0oHaWkGHXq6So0b/rRSWad581+qQyVKcGw746v3pGjlMVPModGXLYW37aaRzUAJ3B9V/NIvmyhmGM0BNo3/WBxKeGVfCTZd5hdVd1L33jNIp+bUjXf0/7GqzB79jrzUIArnDuUcqYDDGt0LT4vg+LhLqh/42A9e8QX+wL3V3UTvin4NBfQSQDMdw=="
+ "notes": "تحديث: زر تحقق الآن بقى بينزّل تحديث التطبيق ويفتح المثبّت، والتحديث مابيتطبقش وهو شغال صوت",
+ "sha256": "ea13423094031c24029ab52d1fa35475751072a1043f1c67bdf54c104f934836",
+ "sig": "BeUbO4SW9TIifgvqR10x7gZKmSgIqTf1hRqS21R5JArBGV/Vnr/mNmtAiW5GzayV9e0M5qcPCWLtLVhJPu3FYiPnqrXrAlETQHctFJzm8FzUbyIE1krjgRB+3HXkFAF2ZkxogkKt7JLtR/p6+7TaTCmOrwSHTVfDUVOpEBhyncukQfAh71iwDoaaefqhr9Vn74uNXJXJBbdsrlLAk4GcsA7wLgW8wJgS0LeoOoq03zAqDsF1DeeKsG6jthg3qr78exhNdwpXPSI8QuNBSeCOxMaANUWGRcuNbLMLeibqmBhNR6XDH/VhN/2mMQ8SVxvkQvYFSArw1Gt8NUrtVEkWsg=="
 }

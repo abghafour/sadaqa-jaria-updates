@@ -1,9 +1,9 @@
 {
  "web": 32,
  "apk": 104,
- "apkUrl": "https://github.com/abghafour/sadaqa-jaria-updates/releases/download/v1.62.6-vc104/sadaqa-jaria.apk",
+ "apkUrl": "https://abghafour.github.io/sadaqa-jaria-updates/sadaqa-jaria.apk",
  "minApk": 102,
- "notes": "تحديث: زر تحقق الآن بقى بينزّل تحديث التطبيق ويفتح المثبّت، والتحديث مابيتطبقش وهو شغال صوت",
+ "notes": "تحديث التطبيق: شاشة بداية واحدة متصلة، وتحديث الويب مابيتطبقش وهو شغال صوت",
  "sha256": "ea13423094031c24029ab52d1fa35475751072a1043f1c67bdf54c104f934836",
- "sig": "BeUbO4SW9TIifgvqR10x7gZKmSgIqTf1hRqS21R5JArBGV/Vnr/mNmtAiW5GzayV9e0M5qcPCWLtLVhJPu3FYiPnqrXrAlETQHctFJzm8FzUbyIE1krjgRB+3HXkFAF2ZkxogkKt7JLtR/p6+7TaTCmOrwSHTVfDUVOpEBhyncukQfAh71iwDoaaefqhr9Vn74uNXJXJBbdsrlLAk4GcsA7wLgW8wJgS0LeoOoq03zAqDsF1DeeKsG6jthg3qr78exhNdwpXPSI8QuNBSeCOxMaANUWGRcuNbLMLeibqmBhNR6XDH/VhN/2mMQ8SVxvkQvYFSArw1Gt8NUrtVEkWsg=="
+ "sig": "kfVyLzBXE7IcSc5SrvTjryojxJjgA3qYBUSWYq6TDNfHT/u/DkSUSjSnwRSCatYLZer3Ng4HGhPvCL9WVE5KjGXGUjbkA/tg2+cGAGuoOEVLaaRRL0NbFkqjFhCf8sDUVTece+0QtEHiRVH8bMxOmBIyuJXSc/K+o/nuDCeIncrAhgIZYB7hrFmc4api7ZXvO6dmKV9wH/qr63ilfk4UWS74V+7ti2aqWMWmPeCqYysoneCWJRf3xnIirgaznxTN/3PJUMLMkk6AI+MKSFpEhbFzVQtBA2lBKvSt4XdlRlUUXZKchiMBr4KzMk5SKV4K2zQPUCD7tXuZhERv0voETw=="
 }

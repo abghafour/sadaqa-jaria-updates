@@ -1,0 +1,25 @@
+name: publish-web
+on:
+  workflow_dispatch:
+    inputs:
+      asset_url:
+        description: 'URL of the index.html file to publish'
+        required: true
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the web layer
+        run: curl -fsSL "${{ inputs.asset_url }}" -o index.html
+      - name: Commit it
+        run: |
+          sha256sum index.html
+          git config user.name "publish-web"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "publish web layer"
+          git push

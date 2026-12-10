@@ -1,8 +1,8 @@
 {
  "pkg": "com.sadaqa.jaria",
- "code": 106,
+ "code": 107,
  "url": "https://abghafour.github.io/sadaqa-jaria-updates/sadaqa-jaria.apk",
- "sha256": "5f1e58ac0f9d4f01155388e4aec54c38f13e2023f2c9912f3beccbe0177d52b1",
- "notes": "تحديث التطبيق: مواقيت الصلاة صح، زرار تحقق الآن بيرد، أرقام عربية، وأيقونات ومانيفست للموقع",
- "sig": "ZgKNuNnwYj0sPAzl7cysHmWkZhvGUu3q8fL6G3VzPNYIVXMIqrt+2M19oszdBfO521/HdMc9Aej8wGGoMMpsTdzF+OFU5nGkrNG2kiWQZVjRvFDbbbwD3QGs1Hjpp2sXlEs/aJJl9Uu8g+g5ln7njbvuuoTNPoXjUDALyBT9K+XjmoeIyyh31EPuj+opKc2blp7WRTOknjNcMs/tdP8XJTwSbJ0asVHALqkv59+Gd9bt2ktdRUBx92UWXwWtOhLB412XVHIbXSdc56JJWaqqyHHBCKUvX+7kffAdo7WwCBpDgQVmbbTr8q9DeaXRdfT1/JsMLZQAN6H5n2KbXFJ+8A=="
+ "sha256": "efd93e971948f30028c370dccdd998fa893d09a15f82e63ab158aae6bfbaa0f1",
+ "notes": "تحديث التطبيق: أيقونة الموقع، والعداد في الصفحة الرئيسية بيظهر على طول",
+ "sig": "qzPLFqoCWFX2YnUm5wkUdg/4pmmhE7i6m7aJG9HAd3YchEfh4Igp7YNVBo9mllr5GUPmRA4iXFZqJ6yue3T9l4PQu4QnN0jS9QEyDv0iYRUg5RmbZGIaE6pGGe0EVTyTiD7gcZGGhSNEtS3Qo+s4aLJXvkdNnwZwq0cNlrriqnTLceVoolr0F9oe4FLgc9kNtFeYjgN5vOFr9CwWDg7hwXllwJaPPLpWdO+yHG2LF+JGrPee/Vjeevw1U4OQCdDDoC4Hxodq/0f60msViB0bAJvuI0PtJo3OvRYPVqFOsfIHfMOx690WgeBME13zxr2TGAKBiesW1lctqg6tbZVpZg=="
 }

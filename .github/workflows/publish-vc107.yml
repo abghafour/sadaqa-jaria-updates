@@ -1,0 +1,36 @@
+name: publish-vc107
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the base APK
+        run: |
+          curl -fsSL https://abghafour.github.io/sadaqa-jaria-updates/sadaqa-jaria.apk -o base.apk
+          echo "5f1e58ac0f9d4f01155388e4aec54c38f13e2023f2c9912f3beccbe0177d52b1  base.apk" | sha256sum -c -
+      - name: Apply the APK patch
+        run: |
+          cat pch3/r*.b64 | base64 -d > patch.bin
+          python3 bspatch.py base.apk sadaqa-jaria.apk patch.bin
+          echo "efd93e971948f30028c370dccdd998fa893d09a15f82e63ab158aae6bfbaa0f1  sadaqa-jaria.apk" | sha256sum -c -
+      - name: Publish web 35 and the site files
+        run: |
+          python3 apply_web35.py index.html
+          echo "09ccb97538219e904448a395fb18be99be112e89c80942cad12a2b9347e9a754  index.html" | sha256sum -c -
+          unzip -o -j sadaqa-jaria.apk assets/icon-192.png assets/icon-512.png -d .
+          cat > manifest.json <<'JSON'
+          {"name":"صدقة جارية","short_name":"صدقة جارية","lang":"ar","dir":"rtl","start_url":"./index.html","scope":"./","display":"standalone","orientation":"portrait","background_color":"#FCF5EA","theme_color":"#FCF5EA","description":"قرآن كريم ومواقيت صلاة وأذكار وصدقة جارية","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+          JSON
+          ls -l index.html manifest.json icon-192.png icon-512.png
+      - name: Commit
+        run: |
+          git config user.name "publish"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -r --quiet pch3
+          git add sadaqa-jaria.apk index.html manifest.json icon-192.png icon-512.png
+          git commit -m "web 35, APK 1.62.9 (vc107), manifest and icons"
+          git push

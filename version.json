@@ -1,9 +1,9 @@
 {
- "web": 33,
- "apk": 104,
+ "web": 34,
+ "apk": 106,
  "apkUrl": "https://abghafour.github.io/sadaqa-jaria-updates/sadaqa-jaria.apk",
  "minApk": 102,
- "notes": "تصحيح مواقيت الصلاة وطريقة حسابها بدون إنترنت، وزرار تحقق الآن بيقول النتيجة ويرجع طبيعي، والأرقام بقت عربية",
- "sha256": "d1cfdd961e45d9e3a69678e0342db2a76feea0ebc9b2e058a5778cc23e401ca3",
- "sig": "FyIsYDc5FV6N/yje9CSmxgUUyKKEkCTa1lp7Of0LfnI2EKkGI/s56XMd/VnFArhfh6oavEzCldbzlLoCAUXVZytg2KPP73fnZ9pUznSFTxitv7jmX3LJYOWkpTwKWCvgNFgwQ7JJh8LbN7qABN9xCr0gr3NxfRxd7HqVTg9YFX6GYwph/vxG7C/sEF2QevmPRCWPMqX9zwxMJ73zRWWuZWVWapVx6eWqFhecM+/yMRrs2uRFpguY4C73LCNmkAZj/DGgRbu5NdKY2Bf81zXhVyQQKa23dWz73kI3BU4seQAHo5l7UmpEiNbbwkr2AdLDWXgmPbmI0mstARQwOHMx/A=="
+ "notes": "تصحيح مواقيت الصلاة وطريقة حسابها بدون إنترنت، وزرار تحقق الآن بيقول النتيجة ويرجع طبيعي، والأرقام بقت عربية في العد التنازلي ونسبة التحميل",
+ "sha256": "cda4645f0628e9db46b806fd63300e74b222092e73d1b1e9ad0553f081429496",
+ "sig": "dUDBKscJPQ8f4KnfNgk0Q8mu2fu2bHWowcz02SgxmfQy8UxByhn7wTEbZuCQvvC3nyl4kuUzf+zJv91ALXHuSg92CsAKoh6kYtKDJAm1W6YCWWZLHEqSxfWpMJ8EHAQC+rlsPeCmmPdomtJ03ttUOwby9jQAPyyzyTjGGvm/CDHHi81U+7GMizhPQ0K7mWHSxXgVPBUFFv1sX16JkDbllNhSdtSIDESS4zrG75Hx0P02ZrAokX3jc/xg1+8mlH/vJWyb3rghmf3lFX6etXQvLXSTDe8MuHsYRMWBa/u0iMgf2ONj4QcVwEEqzxzNFkIfi3LY+EC54Ifa3EWcXyeJpA=="
 }
